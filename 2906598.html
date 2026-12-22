@@ -1,0 +1,42 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Úkol Roztržitého Delibirda</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" type="text/css" media="screen" href="main.css">
+</head>
+<body>
+  <p>Ahoj Májo, tady opět tvůj oblíbený Pokémon Delibird!</p>
+  <p>Jestli čteš tyto řádky, znamená to, žes našla svůj QR kód, gratuluji 👍</p>
+  <p>Neraduj se ale předčasně, to ještě není konec.</p>
+  <hr>
+  <p>Začneme zlehka. Kolik nohou má šest lidí, čtyři psi a dvě kočky?</p>
+  <p>
+    <form>
+      <input type="number" step="1" min="0" style="width: 5em;">
+      <button type="submit">Potvrdit</button>
+    </form>
+  </p>
+  <script>
+    let button = document.querySelector("button");
+    let input = document.querySelector("input");
+    document.querySelector("form").addEventListener("submit", e => {
+      e.preventDefault();
+      if (input.disabled) return;
+      if (input.valueAsNumber === 36) {
+        alert("To je správně! Pro další nápovědu prohledej Alfíkovi pelíšek.");
+      } else {
+        alert("To je špatně :( Zkus to znovu za půl minutky!");
+        input.value = "";
+        button.disabled = true;
+        input.disabled = true;
+        setTimeout(() => {
+          button.disabled = false;
+          input.disabled = false;
+        }, 30000);
+      }
+    });
+  </script>
+</body>
+</html>
