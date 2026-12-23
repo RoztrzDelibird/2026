@@ -7,11 +7,9 @@
   <link rel="stylesheet" type="text/css" media="screen" href="main.css">
 </head>
 <body>
-  <p>Ahoj Májo, tady opět tvůj oblíbený Pokémon Delibird!</p>
-  <p>Jestli čteš tyto řádky, znamená to, žes našla svůj QR kód, gratuluji 👍</p>
-  <p>Neraduj se ale předčasně, to ještě není konec.</p>
-  <hr>
-  <p>Začneme zlehka. Kolik nohou má šest lidí, čtyři psi a dvě kočky?</p>
+  <p>Dobře ty, gratuluji k nalezení dalšího QR kódu!</p>
+  <p>Pojďme se podívat na něco trochu úplně jiného.</p>
+  <p>Kolik milimetrů měří delší strana papíru A5? Plusové body za použití pravítka místo internetu!</p>
   <p>
     <form>
       <input type="number" step="1" min="0" style="width: 5em;">
@@ -24,17 +22,17 @@
     document.querySelector("form").addEventListener("submit", e => {
       e.preventDefault();
       if (input.disabled) return;
-      if (input.valueAsNumber === 36) {
-        alert("To je správně! Pro další nápovědu prohledej Alfíkovi pelíšek.");
+      if (input.valueAsNumber === 210) {
+        alert("To je správně! Pro další nápovědu navštiv Hrady a zámky 📚");
       } else {
-        alert("To je špatně :( Zkus to znovu za půl minutky!");
+        alert("To je špatně :( Zkus to znovu za minutku!");
         input.value = "";
         button.disabled = true;
         input.disabled = true;
         setTimeout(() => {
           button.disabled = false;
           input.disabled = false;
-        }, 30000);
+        }, 60000);
       }
     });
   </script>
